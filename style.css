@@ -130,9 +130,26 @@ label.field-label {
 }
 label.field-label:first-child { margin-top: 0; }
 
-input[type="date"], input[type="text"], input[type="number"] {
+input[type="text"], input[type="number"] {
   width: 100%;
+  box-sizing: border-box;
   padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+}
+
+input[type="date"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 12px 10px;
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--bg);
