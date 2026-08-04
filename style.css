@@ -194,12 +194,41 @@ input[type="date"], input[type="text"], input[type="number"] {
   font-size: 15px;
 }
 
+/* Photo section */
+.photo-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.photo-section-head .section-title { margin: 0; }
+.photo-count {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.btn-add-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+.btn-add-photo:active { background: var(--red-dark); }
+
 /* Photo grid */
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin: 14px 0;
 }
 .photo-tile {
   position: relative;
@@ -207,6 +236,7 @@ input[type="date"], input[type="text"], input[type="number"] {
   border-radius: 12px;
   overflow: hidden;
   background: var(--border);
+  border: 1px solid var(--border);
 }
 .photo-tile img {
   width: 100%;
@@ -216,8 +246,8 @@ input[type="date"], input[type="text"], input[type="number"] {
 }
 .photo-tile .remove-photo {
   position: absolute;
-  top: 4px;
-  left: 4px;
+  top: 6px;
+  left: 6px;
   width: 26px;
   height: 26px;
   border-radius: 50%;
@@ -229,10 +259,44 @@ input[type="date"], input[type="text"], input[type="number"] {
   padding: 0;
 }
 
-.photo-count {
-  font-size: 14px;
+.photo-grid-empty {
+  text-align: center;
   color: var(--muted);
-  margin-bottom: 4px;
+  font-size: 14px;
+  padding: 28px 16px;
+  border: 2px dashed var(--border);
+  border-radius: 14px;
+}
+
+/* Lightbox */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.94);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox-overlay[hidden] { display: none; }
+.lightbox-overlay img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.lightbox-close {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 14px);
+  left: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 22px;
+  line-height: 40px;
+  text-align: center;
+  padding: 0;
 }
 
 .back-link {

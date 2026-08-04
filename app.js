@@ -159,6 +159,25 @@ function showToast(msg) {
   toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
 }
 
+const lightboxEl = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxClose = document.getElementById('lightboxClose');
+
+function openLightbox(src) {
+  lightboxImg.src = src;
+  lightboxEl.hidden = false;
+}
+
+function closeLightbox() {
+  lightboxEl.hidden = true;
+  lightboxImg.src = '';
+}
+
+lightboxClose.onclick = closeLightbox;
+lightboxEl.onclick = (e) => {
+  if (e.target === lightboxEl) closeLightbox();
+};
+
 function fmtDate(dateStr) {
   const [y, m, d] = dateStr.split('-');
   return `${d}/${m}/${y}`;
@@ -351,27 +370,45 @@ async function renderShiftDetail(shiftId) {
   const captureInput = el(`<input type="file" accept="image/*" capture="environment" style="display:none">`);
   app.appendChild(captureInput);
 
-  const addBtn = el(`<button class="btn-primary">📷 צלם תמונה</button>`);
-  addBtn.onclick = () => captureInput.click();
-  app.appendChild(addBtn);
+  const photoCard = el(`<div class="card"></div>`);
+  const photoHead = el(`
+    <div class="photo-section-head">
+      <div class="section-title">תמונות</div>
+      <div class="photo-count"></div>
+    </div>
+  `);
+  const countEl = photoHead.querySelector('.photo-count');
+  photoCard.appendChild(photoHead);
 
-  const countEl = el(`<div class="photo-count"></div>`);
-  app.appendChild(countEl);
+  const addBtn = el(`<button class="btn-add-photo">📷 צלם תמונה</button>`);
+  addBtn.onclick = () => captureInput.click();
+  photoCard.appendChild(addBtn);
 
   const grid = el(`<div class="photo-grid"></div>`);
-  app.appendChild(grid);
+  photoCard.appendChild(grid);
+  app.appendChild(photoCard);
 
   async function refreshPhotos() {
-    grid.innerHTML = '';
     const photos = (await getPhotosForShift(shiftId)).sort((a, b) => a.createdAt - b.createdAt);
-    countEl.textContent = photos.length === 0 ? 'עדיין לא צולמו תמונות' : `${photos.length} תמונות`;
+    countEl.textContent = photos.length === 0 ? '' : `${photos.length} תמונות`;
+
+    if (photos.length === 0) {
+      grid.className = 'photo-grid-empty';
+      grid.textContent = 'עדיין לא צולמו תמונות. לחצו למעלה כדי לצלם';
+      return;
+    }
+
+    grid.className = 'photo-grid';
+    grid.innerHTML = '';
     for (const p of photos) {
+      const src = URL.createObjectURL(p.blob);
       const tile = el(`
         <div class="photo-tile">
-          <img src="${URL.createObjectURL(p.blob)}">
+          <img src="${src}">
           <button class="remove-photo" aria-label="מחק תמונה">×</button>
         </div>
       `);
+      tile.querySelector('img').onclick = () => openLightbox(src);
       tile.querySelector('.remove-photo').onclick = async (e) => {
         e.stopPropagation();
         await deletePhoto(p.id);
