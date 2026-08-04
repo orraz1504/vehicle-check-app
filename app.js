@@ -213,6 +213,14 @@ async function init() {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
+
+  // iOS often resumes the installed home-screen app from a suspended
+  // snapshot instead of doing a real reload/fetch. Force a real reload
+  // in that specific case so app updates actually show up.
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) window.location.reload();
+  });
+
   const purged = await purgeExpired();
   if (purged > 0) {
     showToast(`נמחקו אוטומטית ${purged} משמרות ישנות מ-30 יום`);
