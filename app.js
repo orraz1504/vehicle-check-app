@@ -608,7 +608,7 @@ function heroHtml(cover, preview = false) {
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-text">
         <div class="hero-kicker">${todayLong()}</div>
-        <h1 class="hero-title">בדיקת רכב יומית</h1>
+        <h1 class="hero-title">ניהול משמרות</h1>
       </div>
     </section>`;
 }
@@ -632,7 +632,12 @@ async function renderHome() {
   newBtn.onclick = () => navigate('#/new');
   setActions(newBtn);
 
-  const shifts = (await getAllShifts()).sort((a, b) => b.createdAt - a.createdAt);
+  // Newest shift date first; same date: later arrival first, then most recently created.
+  const shifts = (await getAllShifts()).sort((a, b) =>
+    String(b.date).localeCompare(String(a.date)) ||
+    String(b.arrivalTime || '').localeCompare(String(a.arrivalTime || '')) ||
+    b.createdAt - a.createdAt
+  );
 
   if (shifts.length === 0) {
     app.appendChild(el(emptyHtml('camera', 'עדיין אין משמרות',
