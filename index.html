@@ -7,7 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="בדיקת רכב">
-<meta name="theme-color" content="#d92d2d">
+<meta name="theme-color" content="#16171b">
+<meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" href="icons/icon-192.png">
@@ -15,16 +16,24 @@
 </head>
 <body>
 
-<header class="topbar">
-  <h1 id="topbarTitle">בדיקת רכב יומית</h1>
+<header class="topbar" id="topbar" hidden>
+  <button type="button" class="icon-btn" id="topbarBack" aria-label="חזרה">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </button>
+  <h1 id="topbarTitle"></h1>
+  <span class="icon-btn-spacer" aria-hidden="true"></span>
 </header>
 
 <main id="app"></main>
 
-<div id="toast" class="toast" hidden></div>
+<div id="actionBar" class="action-bar" hidden></div>
 
-<div id="lightbox" class="lightbox-overlay" hidden>
-  <button id="lightboxClose" class="lightbox-close" aria-label="סגור">×</button>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<div id="lightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="תמונה במסך מלא" hidden>
+  <button type="button" id="lightboxClose" class="lightbox-close" aria-label="סגור">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
   <img id="lightboxImg" src="" alt="">
 </div>
 
